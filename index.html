@@ -1,0 +1,3014 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M.A.M. Akeel Shahan | Innovator · Researcher · Developer</title>
+  <meta name="description"
+    content="Portfolio of M.A.M. Akeel Shahan - Biotechnologist, Data Analyst, Web Developer and Startup Founder.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #050a0f;
+      --bg-dark-2: #0a1520;
+      --bg-card: #0d1f30;
+      --accent-teal: #00d4aa;
+      --accent-blue: #0ea5e9;
+      --accent-gold: #f59e0b;
+      --accent-coral: #f97316;
+      --text-primary: #f0f4f8;
+      --text-secondary: #8da9c4;
+      --text-muted: #4a6580;
+      --border: rgba(0, 212, 170, 0.15);
+      --border-hover: rgba(0, 212, 170, 0.4);
+      --accent-soft: rgba(0, 212, 170, 0.1);
+      --accent-mid: rgba(0, 212, 170, 0.25);
+      --glass: rgba(13, 31, 48, 0.7);
+      --grad-hero: linear-gradient(135deg, #050a0f 0%, #0a1a28 50%, #050a0f 100%)
+    }
+
+    [data-theme="light"] {
+      --bg-dark: #f8fafc;
+      --bg-dark-2: #f2f7ff;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --accent-teal: #0ea5e9;
+      --border: rgba(14, 165, 233, 0.2);
+      --border-hover: rgba(14, 165, 233, 0.5);
+      --accent-soft: rgba(14, 165, 233, 0.1);
+      --accent-mid: rgba(14, 165, 233, 0.25);
+      --glass: rgba(255, 255, 255, 0.85);
+      --grad-hero: linear-gradient(135deg, #f0f4f8 0%, #e0f2fe 50%, #f0f4f8 100%)
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background 0.4s, color 0.4s
+    }
+
+    ::selection {
+      background: var(--accent-teal);
+      color: #000
+    }
+
+    .page {
+      display: none;
+      min-height: 100vh
+    }
+
+    .page.active {
+      display: block
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      z-index: 9999;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-blue));
+      transition: width 0.1s;
+      width: 0
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0.8rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(5, 10, 15, 0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.4s
+    }
+
+    [data-theme="light"] nav {
+      background: rgba(248, 250, 252, 0.95)
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      cursor: pointer;
+      border: none;
+      background-color: transparent
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.2rem;
+      list-style: none
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: pointer;
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      display: block
+    }
+
+    .nav-links a:hover,
+    .nav-links a.nav-active {
+      color: var(--accent-teal);
+      background: rgba(0, 212, 170, 0.08)
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.8rem;
+      border-radius: 100px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.3s;
+      font-family: 'DM Sans', sans-serif
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal)
+    }
+
+    .nav-cta {
+      background: var(--accent-teal);
+      color: #000;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0, 212, 170, 0.4)
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: var(--grad-hero);
+      position: relative;
+      overflow: hidden;
+      padding: 7rem 2rem 4rem
+    }
+
+    .hero-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      animation: orb-float 8s ease-in-out infinite
+    }
+
+    .orb1 {
+      width: 500px;
+      height: 500px;
+      background: rgba(0, 212, 170, 0.08);
+      top: -200px;
+      right: -100px
+    }
+
+    .orb2 {
+      width: 400px;
+      height: 400px;
+      background: rgba(14, 165, 233, 0.06);
+      bottom: -150px;
+      left: -100px;
+      animation-delay: -4s
+    }
+
+    @keyframes orb-float {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1)
+      }
+
+      50% {
+        transform: translateY(-30px) scale(1.05)
+      }
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.3);
+      color: var(--accent-teal);
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      animation: pulse 2s infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: 0.5;
+        transform: scale(1.5)
+      }
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 0.5rem
+    }
+
+    .hero-name span {
+      background: linear-gradient(135deg, var(--accent-teal) 0%, var(--accent-blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .hero-typing {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--accent-gold);
+      margin-bottom: 1.5rem;
+      min-height: 1.8rem
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--accent-gold);
+      animation: blink 0.8s infinite;
+      vertical-align: middle;
+      margin-left: 2px
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0
+      }
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      max-width: 520px
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem
+    }
+
+    .stat-item {
+      text-align: center
+    }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+      color: #000;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(0, 212, 170, 0.4)
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-hover);
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal)
+    }
+
+    .hero-image-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative
+    }
+
+    .hero-img-ring {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 212, 170, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: ring-rotate 20s linear infinite
+    }
+
+    @keyframes ring-rotate {
+      from {
+        transform: rotate(0deg)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .hero-img-ring::before {
+      content: '';
+      position: absolute;
+      inset: 15px;
+      border-radius: 50%;
+      border: 1px dashed rgba(14, 165, 233, 0.2)
+    }
+
+    .ring-dot {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-teal)
+    }
+
+    .ring-dot:nth-child(1) {
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%)
+    }
+
+    .ring-dot:nth-child(2) {
+      bottom: 0;
+      left: 50%;
+      transform: translate(-50%, 50%)
+    }
+
+    .ring-dot:nth-child(3) {
+      left: 0;
+      top: 50%;
+      transform: translate(-50%, -50%)
+    }
+
+    .hero-img-inner {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent-teal);
+      position: absolute;
+      animation: ring-rotate 20s linear infinite reverse
+    }
+
+    .hero-img-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top
+    }
+
+    .hero-badge {
+      display: none
+    }
+
+    .orbit-logo {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--accent-teal);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      animation: ring-rotate 20s linear infinite reverse
+    }
+
+    .orbit-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px
+    }
+
+    .logo-scilabs {
+      top: -27px;
+      left: calc(50% - 27px)
+    }
+
+    .logo-topcv {
+      top: 20%;
+      right: -27px
+    }
+
+    .logo-ml {
+      bottom: -20px;
+      right: 15%
+    }
+
+    .logo-ph {
+      bottom: -20px;
+      left: 15%
+    }
+
+    .logo-banaroo {
+      top: 20%;
+      left: -27px
+    }
+
+    /* PAGE LAYOUT */
+    .page-header {
+      padding: 8rem 2rem 3rem;
+      background: var(--grad-hero);
+      position: relative;
+      overflow: hidden;
+      text-align: center
+    }
+
+    .page-header .hero-bg-grid {
+      position: absolute;
+      inset: 0
+    }
+
+    .page-header-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1
+    }
+
+    .page-section {
+      padding: 3rem 2rem 5rem;
+      max-width: 1200px;
+      margin: 0 auto
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent-teal);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 1rem
+    }
+
+    .section-title span {
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-blue));
+      border-radius: 2px;
+      margin: 0 auto 1rem
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    /* ABOUT */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+      padding-top: 2rem
+    }
+
+    .about-img-stack {
+      position: relative;
+      height: 480px
+    }
+
+    .about-img-main {
+      width: 280px;
+      height: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      position: absolute;
+      top: 0;
+      left: 0
+    }
+
+    .about-img-main img,
+    .about-img-secondary img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top
+    }
+
+    .about-img-secondary {
+      width: 200px;
+      height: 260px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      position: absolute;
+      bottom: 0;
+      right: 0
+    }
+
+    .about-float-card {
+      position: absolute;
+      top: 50%;
+      right: -20px;
+      transform: translateY(-50%);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      white-space: nowrap;
+      z-index: 2
+    }
+
+    .about-float-card .card-val {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-teal)
+    }
+
+    .about-float-card .card-label {
+      font-size: 0.75rem;
+      color: var(--text-muted)
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      margin-bottom: 1.2rem
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem
+    }
+
+    .pill {
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: all 0.3s
+    }
+
+    .pill:hover,
+    .pill.active {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      background: rgba(0, 212, 170, 0.05)
+    }
+
+    .edu-section {
+      margin-top: 2.5rem
+    }
+
+    .edu-section h3 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+      letter-spacing: 0.05em;
+      text-transform: uppercase
+    }
+
+    .edu-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 100px;
+      background: var(--accent-soft);
+      color: var(--accent-teal);
+      border: 1px solid var(--accent-mid);
+      margin-left: 0.5rem;
+      vertical-align: middle
+    }
+
+    /* SKILLS */
+    .skills-block {
+      margin-bottom: 2.5rem
+    }
+
+    .skills-block h3 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem
+    }
+
+    .skills-block h3::before {
+      content: '';
+      display: block;
+      width: 3px;
+      height: 1em;
+      background: linear-gradient(180deg, var(--accent-teal), var(--accent-blue));
+      border-radius: 2px
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem
+    }
+
+    .chip {
+      padding: 0.4rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      transition: all 0.25s;
+      cursor: default
+    }
+
+    .chip:hover {
+      border-color: var(--accent-teal);
+      color: var(--accent-teal);
+      background: var(--accent-soft);
+      transform: translateY(-2px)
+    }
+
+    .chip.hl {
+      border-color: var(--accent-mid);
+      color: var(--accent-teal);
+      background: var(--accent-soft)
+    }
+
+    .skills-core-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 3rem
+    }
+
+    .skill-card-sm {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden
+    }
+
+    .skill-card-sm::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-blue));
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left
+    }
+
+    .skill-card-sm:hover::before {
+      transform: scaleX(1)
+    }
+
+    .skill-card-sm:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px)
+    }
+
+    .skill-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.6rem
+    }
+
+    .skill-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem
+    }
+
+    .skill-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 0.7rem
+    }
+
+    .skill-bar-wrap {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      overflow: hidden
+    }
+
+    .skill-bar {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-blue));
+      width: 0;
+      transition: width 1.5s ease
+    }
+
+    .skill-pct {
+      font-size: 0.7rem;
+      color: var(--accent-teal);
+      font-weight: 600;
+      margin-top: 0.25rem
+    }
+
+    /* EXPERIENCE TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      max-width: 820px
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--accent-teal), transparent)
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 2.5rem
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.4rem;
+      top: 0.3rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+      box-shadow: 0 0 0 4px rgba(0, 212, 170, 0.15)
+    }
+
+    .tl-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.4rem
+    }
+
+    .tl-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem
+    }
+
+    .tl-org {
+      font-size: 0.85rem;
+      color: var(--accent-teal);
+      margin-bottom: 0.4rem
+    }
+
+    .tl-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7
+    }
+
+    .tl-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem
+    }
+
+    .tl-tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 100px;
+      background: rgba(0, 212, 170, 0.08);
+      color: var(--accent-teal);
+      border: 1px solid rgba(0, 212, 170, 0.2)
+    }
+
+    /* TABS */
+    .tab-bar {
+      display: flex;
+      gap: 0.4rem;
+      margin-bottom: 2.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.4rem;
+      width: fit-content
+    }
+
+    .tab-btn {
+      padding: 0.6rem 2rem;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      transition: all 0.3s
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+      color: #000
+    }
+
+    .tab-pane {
+      display: none
+    }
+
+    .tab-pane.active {
+      display: block
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s
+    }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-hover);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3)
+    }
+
+    .project-img {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, var(--bg-dark), var(--bg-dark-2))
+    }
+
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s
+    }
+
+    .project-card:hover .project-img img {
+      transform: scale(1.05)
+    }
+
+    .project-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(5, 10, 15, 0.8))
+    }
+
+    .project-category-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(0, 212, 170, 0.9);
+      color: #000;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em
+    }
+
+    .project-body {
+      padding: 1.5rem
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem
+    }
+
+    .project-desc {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1rem
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.2rem
+    }
+
+    .project-tag {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(14, 165, 233, 0.1);
+      color: var(--accent-blue);
+      border: 1px solid rgba(14, 165, 233, 0.2)
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.75rem
+    }
+
+    .project-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: gap 0.2s
+    }
+
+    .project-link:hover {
+      gap: 0.5rem
+    }
+
+    /* RESEARCH */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem
+    }
+
+    .research-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: all 0.3s
+    }
+
+    .research-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px)
+    }
+
+    .research-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1rem
+    }
+
+    .research-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      line-height: 1.4
+    }
+
+    .research-venue {
+      font-size: 0.78rem;
+      color: var(--accent-teal);
+      margin-bottom: 0.5rem;
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .research-abstract {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1rem
+    }
+
+    .research-badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em
+    }
+
+    .badge-published {
+      background: rgba(0, 212, 170, 0.1);
+      color: var(--accent-teal);
+      border: 1px solid rgba(0, 212, 170, 0.3)
+    }
+
+    .badge-presented {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.3)
+    }
+
+    .badge-startup {
+      background: rgba(249, 115, 22, 0.1);
+      color: var(--accent-coral);
+      border: 1px solid rgba(249, 115, 22, 0.3)
+    }
+
+    /* BLOG */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem
+    }
+
+    .blog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s;
+      display: flex;
+      flex-direction: column
+    }
+
+    .blog-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25)
+    }
+
+    .blog-img {
+      height: 180px;
+      overflow: hidden;
+      position: relative
+    }
+
+    .blog-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s
+    }
+
+    .blog-card:hover .blog-img img {
+      transform: scale(1.05)
+    }
+
+    .blog-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(5, 10, 15, 0.7))
+    }
+
+    .blog-category {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      background: rgba(14, 165, 233, 0.9);
+      color: #fff;
+      padding: 0.25rem 0.7rem;
+      border-radius: 100px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase
+    }
+
+    .blog-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column
+    }
+
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace
+    }
+
+    .blog-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.4
+    }
+
+    .blog-excerpt {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+      flex: 1
+    }
+
+    .blog-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-teal);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: gap 0.2s;
+      margin-top: auto
+    }
+
+    .blog-link:hover {
+      gap: 0.5rem
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem
+    }
+
+    .contact-method {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      text-decoration: none;
+      transition: all 0.3s
+    }
+
+    .contact-method:hover {
+      border-color: var(--border-hover);
+      transform: translateX(8px)
+    }
+
+    .contact-method-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: rgba(0, 212, 170, 0.1);
+      border: 1px solid rgba(0, 212, 170, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem
+    }
+
+    .contact-method-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.1rem
+    }
+
+    .contact-method-value {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary)
+    }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem
+    }
+
+    .form-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.4rem;
+      display: block
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: var(--text-primary);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      transition: border-color 0.3s;
+      outline: none;
+      -webkit-text-fill-color: var(--text-primary)
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--accent-teal)
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px
+    }
+
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue));
+      color: #000;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.3s
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(0, 212, 170, 0.4)
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem
+    }
+
+    .social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.2rem;
+      transition: all 0.3s
+    }
+
+    .social-link:hover {
+      border-color: var(--accent-teal);
+      background: rgba(0, 212, 170, 0.1);
+      transform: translateY(-4px)
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem
+    }
+
+    /* WHATSAPP */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 999;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+      animation: wa-bounce 3s ease-in-out infinite;
+      transition: transform 0.3s
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1)
+    }
+
+    @keyframes wa-bounce {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-8px)
+      }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:960px) {
+
+      .about-layout,
+      .contact-grid {
+        grid-template-columns: 1fr
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr
+      }
+
+      .hero-image-wrap {
+        display: none
+      }
+
+      .nav-links {
+        display: none
+      }
+    }
+
+    @media(max-width:600px) {
+      .hero-stats {
+        gap: 1rem
+      }
+
+      .tab-bar {
+        width: 100%
+      }
+
+      .tab-btn {
+        flex: 1;
+        padding: 0.6rem 1rem
+      }
+    }
+
+    /* ADMIN / EDIT MODE */
+    [contenteditable="true"]:hover {
+      outline: 2px dashed var(--accent-teal);
+      background: rgba(0, 212, 170, 0.05)
+    }
+
+    .edit-mode-overlay {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 10000;
+      display: flex;
+      gap: 1rem
+    }
+
+    .admin-btn {
+      background: var(--accent-gold);
+      color: #000;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 100px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem
+    }
+
+    .admin-btn.active {
+      background: var(--accent-teal);
+      box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3)
+    }
+
+    .img-edit-hint {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 0.8rem;
+      opacity: 0;
+      transition: 0.3s;
+      pointer-events: none;
+      z-index: 5
+    }
+
+    .project-img:hover .img-edit-hint,
+    .about-img-main:hover .img-edit-hint,
+    .about-img-secondary:hover .img-edit-hint,
+    .blog-img:hover .img-edit-hint,
+    .hero-img-inner:hover .img-edit-hint {
+      opacity: 1
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <nav>
+    <button class="nav-logo" onclick="navigate('home')" id="navLogo">A·S</button>
+    <ul class="nav-links">
+      <li><a href="#" onclick="navigate('home')" data-page="home">Home</a></li>
+      <li><a href="#" onclick="navigate('about')" data-page="about">About</a></li>
+      <li><a href="#" onclick="navigate('skills')" data-page="skills">Skills</a></li>
+      <li><a href="#" onclick="navigate('experience')" data-page="experience">Experience</a></li>
+      <li><a href="#" onclick="navigate('projects')" data-page="projects">Projects & Research</a></li>
+      <li><a href="#" onclick="navigate('blog')" data-page="blog">Blog</a></li>
+      <li><a href="#" onclick="navigate('contact')" data-page="contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle">☀ Light</button>
+      <button class="nav-cta" onclick="navigate('contact')">Hire Me</button>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <section id="hero">
+      <div class="hero-bg-grid"></div>
+      <div class="orb hero-orb orb1"></div>
+      <div class="orb hero-orb orb2"></div>
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-tag"><span class="tag-dot"></span>Open to Opportunities</div>
+          <h1 class="hero-name">M.A.M.<br><span>Akeel Shahan</span></h1>
+          <div class="hero-typing"><span id="typingText"></span><span class="cursor"></span></div>
+          <p class="hero-desc">BSc Biotechnology graduate from Wayamba University of Sri Lanka — now pursuing MSc
+            Business Analytics at Robert Gordon University. Bridging biological science, data analytics, web
+            development, and sustainable innovation. Founder of SCI-LABS.</p>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Awards Won</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">5+</div>
+              <div class="stat-label">Conferences</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">3+</div>
+              <div class="stat-label">Publications</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">SCI-LABS</div>
+              <div class="stat-label">Founder</div>
+            </div>
+          </div>
+          <div class="hero-buttons">
+            <button class="btn-primary" onclick="scrollToSection('contact-section-home')">Get In Touch →</button>
+            <button class="btn-outline" onclick="scrollToSection('projects-section-home')">View Work</button>
+          </div>
+        </div>
+        <div class="hero-image-wrap">
+          <div class="hero-img-ring">
+            <div class="ring-dot"></div>
+            <div class="ring-dot"></div>
+            <div class="ring-dot"></div>
+            <div class="hero-img-inner">
+              <img src="../image/WhatsApp Image 2025-05-24 at 12.06.13_f56d1763.jpg" alt="Akeel Shahan">
+            </div>
+            <div class="orbit-logo logo-scilabs"><img src="../image/3 (2).png" alt="SCI-LABS"></div>
+            <div class="orbit-logo logo-topcv"><img src="../image/topcv.png" alt="TopCV"></div>
+            <div class="orbit-logo logo-ml"><img src="../image/ml.png" alt="ML"></div>
+            <div class="orbit-logo logo-ph"><img src="../image/ph.png" alt="PH"></div>
+            <div class="orbit-logo logo-banaroo"><img src="../image/banaroo.jpg" alt="Banaroo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION (FULL) ON HOME -->
+    <section id="about-section-home">
+      <div class="page-header">
+        <div class="hero-bg-grid"></div>
+        <div class="page-header-inner">
+          <div class="section-label">Who I Am</div>
+          <h1 class="section-title">About <span>Akeel</span></h1>
+          <div class="section-divider"></div>
+          <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">Multidisciplinary innovator at the
+            intersection of biotechnology, data, and sustainable entrepreneurship.</p>
+        </div>
+      </div>
+      <div class="page-section">
+        <div class="about-layout">
+          <div class="about-img-stack fade-in">
+            <div class="about-img-main"><img src="../image/M.A.M.A. Shahan.jpg" alt="Akeel Shahan"></div>
+            <div class="about-img-secondary"><img src="../image/30938850-49e2-4416-bde4-69ceb449610b.jpeg"
+                alt="Akeel at conference"></div>
+            <div class="about-float-card">
+              <div class="card-val">2025</div>
+              <div class="card-label">BSc Graduate</div>
+            </div>
+          </div>
+          <div class="about-text fade-in">
+            <div class="section-label">About Me</div>
+            <h2 class="section-title">Driven by <span>curiosity</span>, powered by science</h2>
+            <div class="section-divider" style="margin:0 0 1.5rem"></div>
+            <p>I'm <strong>M.A.M. Akeel Shahan</strong>, a BSc Biotechnology graduate from Wayamba University of Sri
+              Lanka with a rare multidisciplinary edge — combining biotechnology, data science, web development, and
+              sustainable innovation into one cohesive professional identity.</p>
+            <p>As the <strong>Founder of SCI-LABS</strong> (Sustainable Creative Innovation Labs), I channel my passion
+              for science into entrepreneurial ventures that solve real problems. From developing banana stem-based
+              sustainable sausages to winning national hackathons — I operate at the intersection of biology and
+              technology.</p>
+            <p>I've presented research at international conferences, published academic papers, won pitching
+              competitions, and been recognized as <em>Innovator &amp; Changemaker of the Year</em>. Currently pursuing
+              my <strong>MSc in Business Analytics</strong> at Robert Gordon University – Aberdeen, through IIT Sri
+              Lanka.</p>
+            <div class="pills">
+              <span class="pill active">🔬 Biotechnology</span><span class="pill">📊 Data Analysis</span>
+              <span class="pill">💻 Web Development</span><span class="pill">🌱 Sustainability</span>
+              <span class="pill">🚀 Entrepreneurship</span><span class="pill">🎤 Public Speaking</span>
+              <span class="pill">📝 Research</span><span class="pill">🤝 Leadership</span>
+            </div>
+            <div class="edu-section">
+              <h3>Education</h3>
+              <div class="timeline">
+                <div class="timeline-item fade-in">
+                  <div class="tl-date">2025 — Present</div>
+                  <div class="tl-title">MSc Business Analytics <span class="edu-badge">Ongoing</span></div>
+                  <div class="tl-org">Robert Gordon University – Aberdeen | IIT Sri Lanka</div>
+                  <div class="tl-desc">Advanced postgraduate studies focusing on data-driven strategy and business
+                    intelligence.</div>
+                </div>
+                <div class="timeline-item fade-in">
+                  <div class="tl-date">2020 — 2025</div>
+                  <div class="tl-title">BSc (Hons) Biotechnology (GPA:3.64) <span class="edu-badge">Completed</span>
+                  </div>
+                  <div class="tl-org">Wayamba University of Sri Lanka — Faculty of Agriculture & Plantation Management
+                  </div>
+                  <div class="tl-desc">Specialized in biotechnological applications, synthetic biology, and sustainable
+                    agricultural innovation.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION (FULL) ON HOME -->
+    <section id="skills-section-home" style="background: var(--bg-dark-2)">
+      <div class="page-header">
+        <div class="hero-bg-grid"></div>
+        <div class="page-header-inner">
+          <div class="section-label">Expertise</div>
+          <h1 class="section-title">Skills & <span>Competencies</span></h1>
+          <div class="section-divider"></div>
+          <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">A multidisciplinary toolkit spanning
+            life sciences, data, technology and leadership.</p>
+        </div>
+      </div>
+      <div class="page-section">
+        <div class="section-label fade-in">Core Proficiencies</div>
+        <h2 class="section-title fade-in">Key <span>Skills</span></h2>
+        <div class="section-divider" style="margin:0 0 2rem"></div>
+        <div class="skills-core-grid">
+          <div class="skill-card-sm fade-in">
+            <div class="skill-icon">🧬</div>
+            <div class="skill-name">Biotechnology</div>
+            <div class="skill-sub">Life Sciences</div>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" data-width="90"></div>
+            </div>
+            <div class="skill-pct">90%</div>
+          </div>
+          <div class="skill-card-sm fade-in">
+            <div class="skill-icon">📊</div>
+            <div class="skill-name">Data Analysis</div>
+            <div class="skill-sub">R, Python, SPSS, Excel</div>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" data-width="82"></div>
+            </div>
+            <div class="skill-pct">82%</div>
+          </div>
+          <div class="skill-card-sm fade-in">
+            <div class="skill-icon">💻</div>
+            <div class="skill-name">Web Development</div>
+            <div class="skill-sub">HTML, CSS, JS, React</div>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" data-width="78"></div>
+            </div>
+            <div class="skill-pct">78%</div>
+          </div>
+          <div class="skill-card-sm fade-in">
+            <div class="skill-icon">🔬</div>
+            <div class="skill-name">Lab Techniques</div>
+            <div class="skill-sub">PCR, FTIR, SEM, Spectroscopy</div>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" data-width="88"></div>
+            </div>
+            <div class="skill-pct">88%</div>
+          </div>
+          <div class="skill-card-sm fade-in">
+            <div class="skill-icon">🧠</div>
+            <div class="skill-name">Machine Learning</div>
+            <div class="skill-sub">Scikit-learn, TensorFlow</div>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" data-width="68"></div>
+            </div>
+            <div class="skill-pct">68%</div>
+          </div>
+          <div class="skill-card-sm fade-in">
+            <div class="skill-icon">🚀</div>
+            <div class="skill-name">Entrepreneurship</div>
+            <div class="skill-sub">Pitching, Startup, Innovation</div>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar" data-width="88"></div>
+            </div>
+            <div class="skill-pct">88%</div>
+          </div>
+        </div>
+        <div class="skills-block fade-in">
+          <h3>Technical Skills</h3>
+          <div class="chip-group">
+            <span class="chip hl">Python</span><span class="chip hl">R-Studio</span><span
+              class="chip hl">SQL</span><span class="chip hl">Power BI</span><span class="chip hl">Tableau</span><span
+              class="chip">Minitab</span><span class="chip">Q-Gene | U-Gene</span><span
+              class="chip">PowerMarker</span><span class="chip">SPSS</span><span class="chip">PowerQuery</span><span
+              class="chip">PyCharm</span><span class="chip">VS Code</span><span class="chip">WordPress</span><span
+              class="chip">Wix</span><span class="chip">Jira</span><span class="chip">Confluence</span><span
+              class="chip">Slack</span><span class="chip">Agile</span><span class="chip">MS Office</span><span
+              class="chip">G Suite</span>
+          </div>
+        </div>
+        <div class="skills-block fade-in">
+          <h3>Software Proficiency</h3>
+          <div class="chip-group">
+            <span class="chip hl">Photoshop</span><span class="chip hl">Video Editing</span><span class="chip">MS Office
+              Suite</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span
+              class="chip">RStudio</span><span class="chip">Windows OS</span><span class="chip">Linux OS</span>
+          </div>
+        </div>
+        <div class="skills-block fade-in">
+          <h3>Analytical Skills</h3>
+          <div class="chip-group">
+            <span class="chip hl">Critical Thinking</span><span class="chip hl">Analytical Thinking</span><span
+              class="chip hl">Problem-Solving</span><span class="chip">Data Interpretation</span><span
+              class="chip">Statistical Analysis</span>
+          </div>
+        </div>
+        <div class="skills-block fade-in">
+          <h3>Communication Skills</h3>
+          <div class="chip-group">
+            <span class="chip hl">Effective Communication</span><span class="chip hl">Public Speaking</span><span
+              class="chip">Public Relations</span><span class="chip">Client Presentation</span><span class="chip">Fast
+              Learning</span><span class="chip">Adaptability</span>
+          </div>
+        </div>
+        <div class="skills-block fade-in">
+          <h3>Organizational Skills</h3>
+          <div class="chip-group">
+            <span class="chip hl">Time Management</span><span class="chip hl">Task Management</span><span
+              class="chip hl">Project Management</span><span class="chip">Team Leadership</span><span
+              class="chip">Strategic Planning</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION (FULL) ON HOME -->
+    <section id="experience-section-home">
+      <div class="page-header">
+        <div class="hero-bg-grid"></div>
+        <div class="page-header-inner">
+          <div class="section-label">Career Journey</div>
+          <h1 class="section-title">Experience & <span>Leadership</span></h1>
+          <div class="section-divider"></div>
+          <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">From founding a startup to presenting at
+            international conferences — a journey driven by impact.</p>
+        </div>
+      </div>
+      <div class="page-section">
+        <div class="timeline">
+          <div class="timeline-item fade-in">
+            <div class="tl-date">Apr '25 — Present</div>
+            <div class="tl-title">Data Analyst</div>
+            <div class="tl-org">HSBC Global Service Center</div>
+            <div class="tl-desc">Leveraging advanced analytics to optimize global banking services, processing complex
+              datasets to drive data-informed decision-making.</div>
+            <div class="tl-tags"><span class="tl-tag">Data Analysis</span><span class="tl-tag">Banking</span><span
+                class="tl-tag">Global Services</span></div>
+          </div>
+          <div class="timeline-item fade-in">
+            <div class="tl-date">Oct '24 — Mar '25</div>
+            <div class="tl-title">Data Excellence Analyst</div>
+            <div class="tl-org">Velou Inc</div>
+            <div class="tl-desc">Focused on data quality, integrity, and performance optimization within a dynamic tech
+              environment.</div>
+            <div class="tl-tags"><span class="tl-tag">Data Excellence</span><span class="tl-tag">Tech</span><span
+                class="tl-tag">Optimization</span></div>
+          </div>
+          <div class="timeline-item fade-in">
+            <div class="tl-date">Jul '19 — Dec '19</div>
+            <div class="tl-title">Documentation and Data Processing Executive - Intern</div>
+            <div class="tl-org">Avon Pharma Chem PVT LTD</div>
+            <div class="tl-desc">Managed pharmaceutical documentation and data processing workflows during an intensive
+              internship.</div>
+            <div class="tl-tags"><span class="tl-tag">Pharma</span><span class="tl-tag">Data Processing</span><span
+                class="tl-tag">Internship</span></div>
+          </div>
+          <div class="timeline-item fade-in">
+            <div class="tl-date">Mar '23 — Mar '24</div>
+            <div class="tl-title">Manager of Web development</div>
+            <div class="tl-org">Lahiru Group of Company</div>
+            <div class="tl-desc">Led the web development team in designing and maintaining corporate web solutions and
+              digital infrastructure.</div>
+            <div class="tl-tags"><span class="tl-tag">Web Dev</span><span class="tl-tag">Leadership</span><span
+                class="tl-tag">Management</span></div>
+          </div>
+          <div class="timeline-item fade-in">
+            <div class="tl-date">2024 — Present</div>
+            <div class="tl-title">Founder & CEO</div>
+            <div class="tl-org">SCI-LABS (Sustainable Creative Innovation Labs)</div>
+            <div class="tl-desc">Founded a sustainability-focused innovation startup developing science-based solutions
+              at the intersection of biotechnology and circular economy.</div>
+            <div class="tl-tags"><span class="tl-tag">Entrepreneurship</span><span class="tl-tag">Innovation</span><span
+                class="tl-tag">Sustainability</span></div>
+          </div>
+          <div class="timeline-item fade-in">
+            <div class="tl-date">2022</div>
+            <div class="tl-title">Founder</div>
+            <div class="tl-org">TopCV</div>
+            <div class="tl-desc">Founded TopCV, a platform dedicated to professional branding and career development
+              solutions.</div>
+            <div class="tl-tags"><span class="tl-tag">Startup</span><span class="tl-tag">Branding</span><span
+                class="tl-tag">Career Tech</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS & RESEARCH SECTION (FULL) ON HOME -->
+    <section id="projects-section-home" style="background: var(--bg-dark-2)">
+      <div class="page-header">
+        <div class="hero-bg-grid"></div>
+        <div class="page-header-inner">
+          <div class="section-label">Innovation Portfolio</div>
+          <h1 class="section-title">Projects & <span>Research</span></h1>
+          <div class="section-divider"></div>
+          <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">Explore my project work and academic
+            research contributions.</p>
+        </div>
+      </div>
+      <div class="page-section">
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab('projects-tab-home','tab-btn')">🚀 Projects</button>
+          <button class="tab-btn" onclick="switchTab('research-tab-home','tab-btn')">🔬 Research</button>
+        </div>
+        <div id="projects-tab-home" class="tab-pane active">
+          <div class="projects-grid">
+            <div class="project-card fade-in">
+              <div class="project-img"><img src="../image/1695881037997.jpeg" alt="SCI-LABS">
+                <div class="project-img-overlay"></div>
+                <div class="project-category-badge">Startup</div>
+              </div>
+              <div class="project-body">
+                <div class="project-title">SCI-LABS — Sustainable Creative Innovation</div>
+                <div class="project-desc">Founded a sustainability-focused startup developing science-based innovations.
+                  Key product: banana stem-based sustainable sausages, featured as innovators at The Scale-Up Shop
+                  national program.</div>
+                <div class="project-tags"><span class="project-tag">Biotechnology</span><span
+                    class="project-tag">Startup</span><span class="project-tag">Food Science</span><span
+                    class="project-tag">Circular Economy</span></div>
+                <div class="project-links"><a href="#" class="project-link">Learn More →</a></div>
+              </div>
+            </div>
+            <div class="project-card fade-in">
+              <div class="project-img"><img src="../image/IMG-20240309-WA0012.jpg" alt="Genetic Logic Gates">
+                <div class="project-img-overlay"></div>
+                <div class="project-category-badge">Research</div>
+              </div>
+              <div class="project-body">
+                <div class="project-title">Genetic Logic Gates for Microplastic Degradation</div>
+                <div class="project-desc">Designed a novel synthetic biology approach using genetic logic gate circuits
+                  to identify and effectively degrade three major types of microplastics. Published at ICSD 2024.</div>
+                <div class="project-tags"><span class="project-tag">Synthetic Biology</span><span
+                    class="project-tag">CRISPR</span><span class="project-tag">Microplastics</span><span
+                    class="project-tag">GenoCAD</span></div>
+                <div class="project-links"><a href="#" class="project-link"
+                    onclick="switchTab('research-tab-home','tab-btn');return false;">View Publication →</a></div>
+              </div>
+            </div>
+            <div class="project-card fade-in">
+              <div class="project-img"><img src="../image/IMG-20240309-WA0009.jpg" alt="Paper Recycling">
+                <div class="project-img-overlay"></div>
+                <div class="project-category-badge">Research</div>
+              </div>
+              <div class="project-body">
+                <div class="project-title">Paper Recycling & Circular Economy Study</div>
+                <div class="project-desc">Led a multi-author research study investigating Sri Lankan youth perceptions
+                  and attitudes towards paper recycling. Published in ICGGS 2025 proceedings (ISSN 3084-9055).</div>
+                <div class="project-tags"><span class="project-tag">Circular Economy</span><span
+                    class="project-tag">Survey Research</span><span class="project-tag">SPSS</span><span
+                    class="project-tag">Regression</span></div>
+                <div class="project-links"><a href="#" class="project-link"
+                    onclick="switchTab('research-tab-home','tab-btn');return false;">View Publication →</a></div>
+              </div>
+            </div>
+            <div class="project-card fade-in">
+              <div class="project-img"><img src="../image/IMG-20240309-WA0005.jpg" alt="Eco Wave">
+                <div class="project-img-overlay"></div>
+                <div class="project-category-badge">Innovation</div>
+              </div>
+              <div class="project-body">
+                <div class="project-title">Eco Wave — Technological Innovation Award</div>
+                <div class="project-desc">Led the Eco Wave project that won the "Technological Innovation of the Year"
+                  award at CP Awards 2025. A sustainability-driven innovation recognized nationally in Sri Lanka.</div>
+                <div class="project-tags"><span class="project-tag">GreenTech</span><span
+                    class="project-tag">Award-Winning</span><span class="project-tag">Sustainability</span></div>
+                <div class="project-links"><a href="#" class="project-link">View Award →</a></div>
+              </div>
+            </div>
+            <div class="project-card fade-in">
+              <div class="project-img"><img src="../image/IMG-20240309-WA0008.jpg" alt="Hackathon">
+                <div class="project-img-overlay"></div>
+                <div class="project-category-badge">Tech</div>
+              </div>
+              <div class="project-body">
+                <div class="project-title">Code Blast Hackathon Solution</div>
+                <div class="project-desc">Developed a winning software solution at the Code Blast National Hackathon
+                  2023 (powered by SLT Mobitel), securing 2nd Runner-Up (Rs. 100,000 prize).</div>
+                <div class="project-tags"><span class="project-tag">Web Dev</span><span
+                    class="project-tag">Hackathon</span><span class="project-tag">Team Project</span></div>
+                <div class="project-links"><a href="#" class="project-link">View Award →</a></div>
+              </div>
+            </div>
+            <div class="project-card fade-in">
+              <div class="project-img"><img src="../image/sustainable climate hanllenge.jpeg"
+                  alt="EU Climate Challenge">
+                <div class="project-img-overlay"></div>
+                <div class="project-category-badge">Climate</div>
+              </div>
+              <div class="project-body">
+                <div class="project-title">EU Sustainable Climate Challenge — 1st Runner Up</div>
+                <div class="project-desc">Won 1st Runner-Up at the Let's Go Green Sustainable Climate Challenge,
+                  sponsored by the European Union and Dilmah.</div>
+                <div class="project-tags"><span class="project-tag">EU Funded</span><span class="project-tag">Climate
+                    Action</span><span class="project-tag">Sustainability</span></div>
+                <div class="project-links"><a href="#" class="project-link">View Award →</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="research-tab-home" class="tab-pane">
+          <div class="research-grid">
+            <div class="research-card fade-in">
+              <div class="research-icon">🧬</div>
+              <div class="research-title">Designing Novel Genetic Logic Gate Circuit to Identify and Effectively Degrade
+                Microplastic Types PET, PE, and Polystyrene</div>
+              <div class="research-venue">ICSD 2024 — The Colombo Conference | ISSN: 3030-7899</div>
+              <div class="research-abstract">A synthetic biology approach using genetic logic gate circuits designed in
+                SynBioSS and GenoCAD to detect and degrade the three most prevalent microplastic types in agricultural
+                soil environments.</div>
+              <span class="research-badge badge-published">Published 2024</span>
+            </div>
+            <div class="research-card fade-in">
+              <div class="research-icon">♻️</div>
+              <div class="research-title">Perceptions and Attitudes towards Paper Recycling in Sri Lanka: A Circular
+                Economy Perspective</div>
+              <div class="research-venue">ICGGS 2025 — University of Colombo | ISSN: 3084-9055</div>
+              <div class="research-abstract">Multi-author study investigating Sri Lankan youth knowledge, attitudes, and
+                practices about paper recycling, using regression analysis (Adjusted R²=0.704) to identify key adoption
+                drivers.</div>
+              <span class="research-badge badge-published">Published 2025</span>
+            </div>
+            <div class="research-card fade-in">
+              <div class="research-icon">💊</div>
+              <div class="research-title">Revolutionizing Carbamazepine Hypersensitivity Screening: A Genetic Logic Gate
+                Approach</div>
+              <div class="research-venue">ICSD 2024 — The Colombo Conference | Healthcare Innovation</div>
+              <div class="research-abstract">Research on precision genetic detection approach for HLA-B1502 and
+                HLA-A3101 alleles to predict carbamazepine hypersensitivity, addressing healthcare challenges in
+                economically constrained regions.</div>
+              <span class="research-badge badge-published">Published 2024</span>
+            </div>
+            <div class="research-card fade-in">
+              <div class="research-icon">🌿</div>
+              <div class="research-title">Banana Stem-Based Sustainable Sausages — Food Innovation Research</div>
+              <div class="research-venue">SCI-LABS Innovation | The Scale-Up Shop, National Program</div>
+              <div class="research-abstract">Development and commercialization research for nutrient-rich banana
+                stem-based sustainable sausages as a circular economy food innovation. Featured in The Scale-Up Shop
+                national program (Gampaha region).</div>
+              <span class="research-badge badge-startup">Startup Innovation</span>
+            </div>
+            <div class="research-card fade-in">
+              <div class="research-icon">🎤</div>
+              <div class="research-title">International Conference on Biomimicry for Sustainability — Presenter</div>
+              <div class="research-venue">ICBS 2024 — gapHQ, Colombo | August 23, 2024</div>
+              <div class="research-abstract">Delivered a research presentation exploring nature-inspired solutions and
+                their applications in sustainable development and bio-innovation at this international forum.</div>
+              <span class="research-badge badge-presented">Presented 2024</span>
+            </div>
+            <div class="research-card fade-in">
+              <div class="research-icon">🏭</div>
+              <div class="research-title">University-Industry Collaboration Research</div>
+              <div class="research-venue">FOUNTAIN Project — EU Erasmus+ Funded | Horizon Campus, Jan 2024</div>
+              <div class="research-abstract">Contributed to EU-funded FOUNTAIN project research on fostering sustainable
+                university-industry techno-entrepreneurial collaborations in Asian universities. Won 3rd place award.
+              </div>
+              <span class="research-badge badge-presented">Presented 2024</span>
+            </div>
+            <div class="research-card fade-in">
+              <div class="research-icon">🧪</div>
+              <div class="research-title">Novel genetic circuit for identification and bioremediation of toluene,
+                benzene & nitric oxide</div>
+              <div class="research-venue">7th Young Scientists' Conference on Multidisciplinary Research (YSCMR 2025)
+              </div>
+              <div class="research-abstract">Designing and modeling advanced genetic circuits for the detection and
+                microbial bioremediation of volatile organic pollutants in industrial environments.</div>
+              <span class="research-badge badge-published">Published 2025</span>
+            </div>
+            <div class="research-card fade-in">
+              <div class="research-icon">📄</div>
+              <div class="research-title">The Perception of Paper Recycling Among Sri Lankans and the Adoption of Paper
+                Recycling Techniques</div>
+              <div class="research-venue">The 15th International Conference on Sustainable Built Environment 2024
+                (ICSBE)</div>
+              <div class="research-abstract">Comprehensive research analyzing the behavioral drivers and systemic
+                barriers to paper recycling adoption within the Sri Lankan urban and suburban context.</div>
+              <span class="research-badge badge-published">Published 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOG SECTION (FULL) ON HOME -->
+    <section id="blog-section-home">
+      <div class="page-header">
+        <div class="hero-bg-grid"></div>
+        <div class="page-header-inner">
+          <div class="section-label">Thoughts & Insights</div>
+          <h1 class="section-title">My <span>Blog</span></h1>
+          <div class="section-divider"></div>
+          <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">Articles on biotechnology,
+            sustainability, entrepreneurship, and innovation.</p>
+        </div>
+      </div>
+      <div class="page-section">
+        <div class="blog-grid">
+          <div class="blog-card fade-in">
+            <div class="blog-img"><img src="../image/IMG-20240309-WA0012.jpg" alt="Synthetic Biology">
+              <div class="blog-img-overlay"></div>
+              <div class="blog-category">Research</div>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta"><span>📅 Nov 2024</span><span>⏱ 6 min read</span></div>
+              <div class="blog-title">Synthetic Biology as a Solution to Microplastic Pollution</div>
+              <div class="blog-excerpt">Microplastics have become one of the most pervasive pollutants in our
+                environment. In this article, I explore how genetic logic gate circuits — designed using SynBioSS and
+                GenoCAD — can be programmed to detect and degrade PET, PE, and Polystyrene at the molecular level.</div>
+              <a href="https://www.linkedin.com/in/akeel-shahan/" target="_blank" class="blog-link">Read on LinkedIn
+                →</a>
+            </div>
+          </div>
+          <div class="blog-card fade-in">
+            <div class="blog-img"><img src="../image/1695881037997.jpeg" alt="SCI-LABS Startup">
+              <div class="blog-img-overlay"></div>
+              <div class="blog-category">Entrepreneurship</div>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta"><span>📅 Mar 2024</span><span>⏱ 8 min read</span></div>
+              <div class="blog-title">From Lab Bench to Startup: Building SCI-LABS</div>
+              <div class="blog-excerpt">Starting a sustainability-focused startup as an undergraduate is not easy — but
+                it is deeply rewarding. In this post, I share the journey of founding SCI-LABS, our banana stem sausage
+                innovation, and what I learned about bridging science and entrepreneurship in Sri Lanka.</div>
+              <a href="https://www.linkedin.com/in/akeel-shahan/" target="_blank" class="blog-link">Read on LinkedIn
+                →</a>
+            </div>
+          </div>
+          <div class="blog-card fade-in">
+            <div class="blog-img"><img src="../image/IMG-20240309-WA0009.jpg" alt="Circular Economy">
+              <div class="blog-img-overlay"></div>
+              <div class="blog-category">Sustainability</div>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta"><span>📅 Feb 2025</span><span>⏱ 5 min read</span></div>
+              <div class="blog-title">Why Sri Lankan Youth Don't Recycle Paper — And What Can Change It</div>
+              <div class="blog-excerpt">Our ICGGS 2025 research (Adjusted R²=0.704) uncovered something surprising: it's
+                not lack of awareness that stops youth from recycling — it's subjective norms and perceived knowledge. I
+                unpack the data and what policymakers can do differently to drive circular economy adoption.</div>
+              <a href="https://www.linkedin.com/in/akeel-shahan/" target="_blank" class="blog-link">Read on LinkedIn
+                →</a>
+            </div>
+          </div>
+          <div class="blog-card fade-in">
+            <div class="blog-img"><img src="../image/IMG-20250606-WA0042.jpg" alt="Business Analytics">
+              <div class="blog-img-overlay"></div>
+              <div class="blog-category">Analytics</div>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta"><span>📅 Apr 2025</span><span>⏱ 7 min read</span></div>
+              <div class="blog-title">Why I Chose Business Analytics After Biotechnology</div>
+              <div class="blog-excerpt">Many people were surprised when I enrolled in an MSc in Business Analytics after
+                graduating in Biotechnology. In this article, I explain why data literacy is the most powerful tool a
+                scientist-entrepreneur can have — and how the two fields are more connected than most think.</div>
+              <a href="https://www.linkedin.com/in/akeel-shahan/" target="_blank" class="blog-link">Read on LinkedIn
+                →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION (FULL) ON HOME -->
+    <section id="contact-section-home">
+      <div class="page-header">
+        <div class="hero-bg-grid"></div>
+        <div class="page-header-inner">
+          <div class="section-label">Let's Connect</div>
+          <h1 class="section-title">Get In <span>Touch</span></h1>
+          <div class="section-divider"></div>
+          <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">Open to research collaborations,
+            corporate innovation roles, startup opportunities &amp; speaking engagements.</p>
+        </div>
+      </div>
+      <div class="page-section">
+        <div class="contact-grid">
+          <div class="contact-info fade-in">
+            <a href="mailto:akeelshahan@gmail.com" class="contact-method">
+              <div class="contact-method-icon">📧</div>
+              <div>
+                <div class="contact-method-label">Email</div>
+                <div class="contact-method-value">akeelshahan@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://wa.me/94729655846" class="contact-method" target="_blank">
+              <div class="contact-method-icon">💬</div>
+              <div>
+                <div class="contact-method-label">WhatsApp</div>
+                <div class="contact-method-value">+94 729 655 846</div>
+              </div>
+            </a>
+            <a href="https://linkedin.com/in/akeel-shahan" class="contact-method" target="_blank">
+              <div class="contact-method-icon">💼</div>
+              <div>
+                <div class="contact-method-label">LinkedIn</div>
+                <div class="contact-method-value">linkedin.com/in/akeel-shahan</div>
+              </div>
+            </a>
+            <a href="https://github.com/akeel-shahan" class="contact-method" target="_blank">
+              <div class="contact-method-icon">🐙</div>
+              <div>
+                <div class="contact-method-label">GitHub</div>
+                <div class="contact-method-value">github.com/akeel-shahan</div>
+              </div>
+            </a>
+            <a href="https://calendly.com" class="contact-method" target="_blank">
+              <div class="contact-method-icon">📅</div>
+              <div>
+                <div class="contact-method-label">Book a Meeting</div>
+                <div class="contact-method-value">Schedule on Calendly</div>
+              </div>
+            </a>
+            <div>
+              <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem">Follow on</p>
+              <div class="social-links">
+                <a href="https://linkedin.com/in/akeel-shahan" class="social-link" target="_blank"
+                  title="LinkedIn">💼</a>
+                <a href="https://github.com/akeel-shahan" class="social-link" target="_blank" title="GitHub">🐙</a>
+                <a href="#" class="social-link" title="ResearchGate">🔬</a>
+                <a href="https://wa.me/94729655846" class="social-link" target="_blank" title="WhatsApp">💬</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-form fade-in">
+            <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-input"
+                placeholder="John Doe"></div>
+            <div class="form-group"><label class="form-label">Email Address</label><input type="email"
+                class="form-input" placeholder="john@company.com"></div>
+            <div class="form-group"><label class="form-label">Subject</label><input type="text" class="form-input"
+                placeholder="Collaboration / Hiring / Research"></div>
+            <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea"
+                placeholder="Tell me about your project or opportunity..."></textarea></div>
+            <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- ABOUT PAGE -->
+  <div id="page-about" class="page">
+    <div class="page-header">
+      <div class="hero-bg-grid"></div>
+      <div class="page-header-inner">
+        <div class="section-label">Who I Am</div>
+        <h1 class="section-title">About <span>Akeel</span></h1>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">Multidisciplinary innovator at the
+          intersection of biotechnology, data, and sustainable entrepreneurship.</p>
+      </div>
+    </div>
+    <div class="page-section">
+      <div class="about-layout">
+        <div class="about-img-stack fade-in">
+          <div class="about-img-main"><img src="../image/M.A.M.A. Shahan.jpg" alt="Akeel Shahan"></div>
+          <div class="about-img-secondary"><img src="../image/30938850-49e2-4416-bde4-69ceb449610b.jpeg"
+              alt="Akeel at conference"></div>
+          <div class="about-float-card">
+            <div class="card-val">2025</div>
+            <div class="card-label">BSc Graduate</div>
+          </div>
+        </div>
+        <div class="about-text fade-in">
+          <div class="section-label">About Me</div>
+          <h2 class="section-title">Driven by <span>curiosity</span>, powered by science</h2>
+          <div class="section-divider" style="margin:0 0 1.5rem"></div>
+          <p>I'm <strong>M.A.M. Akeel Shahan</strong>, a BSc Biotechnology graduate from Wayamba University of Sri Lanka
+            with a rare multidisciplinary edge — combining biotechnology, data science, web development, and sustainable
+            innovation into one cohesive professional identity.</p>
+          <p>As the <strong>Founder of SCI-LABS</strong> (Sustainable Creative Innovation Labs), I channel my passion
+            for science into entrepreneurial ventures that solve real problems. From developing banana stem-based
+            sustainable sausages to winning national hackathons — I operate at the intersection of biology and
+            technology.</p>
+          <p>I've presented research at international conferences, published academic papers, won pitching competitions,
+            and been recognized as <em>Innovator &amp; Changemaker of the Year</em>. Currently pursuing my <strong>MSc
+              in Business Analytics</strong> at Robert Gordon University – Aberdeen, through IIT Sri Lanka.</p>
+          <div class="pills">
+            <span class="pill active">🔬 Biotechnology</span><span class="pill">📊 Data Analysis</span>
+            <span class="pill">💻 Web Development</span><span class="pill">🌱 Sustainability</span>
+            <span class="pill">🚀 Entrepreneurship</span><span class="pill">🎤 Public Speaking</span>
+            <span class="pill">📝 Research</span><span class="pill">🤝 Leadership</span>
+          </div>
+          <div class="edu-section">
+            <h3>Education</h3>
+            <div class="timeline">
+              <div class="timeline-item fade-in">
+                <div class="tl-date">2025 — Present</div>
+                <div class="tl-title">MSc Business Analytics <span class="edu-badge">Ongoing</span></div>
+                <div class="tl-org">Robert Gordon University – Aberdeen | IIT Sri Lanka</div>
+                <div class="tl-desc">Advanced postgraduate studies focusing on data-driven strategy and business
+                  intelligence.</div>
+              </div>
+              <div class="timeline-item fade-in">
+                <div class="tl-date">2020 — 2025</div>
+                <div class="tl-title">BSc (Hons) Biotechnology <span class="edu-badge">Completed</span></div>
+                <div class="tl-org">Wayamba University of Sri Lanka — Faculty of Agriculture & Plantation Management
+                </div>
+                <div class="tl-desc">Specialized in biotechnological applications, synthetic biology, and sustainable
+                  agricultural innovation.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- SKILLS PAGE -->
+  <div id="page-skills" class="page">
+    <div class="page-header">
+      <div class="hero-bg-grid"></div>
+      <div class="page-header-inner">
+        <div class="section-label">Expertise</div>
+        <h1 class="section-title">Skills & <span>Competencies</span></h1>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">A multidisciplinary toolkit spanning life
+          sciences, data, technology and leadership.</p>
+      </div>
+    </div>
+    <div class="page-section">
+      <div class="section-label fade-in">Core Proficiencies</div>
+      <h2 class="section-title fade-in">Key <span>Skills</span></h2>
+      <div class="section-divider" style="margin:0 0 2rem"></div>
+      <div class="skills-core-grid">
+        <div class="skill-card-sm fade-in">
+          <div class="skill-icon">🧬</div>
+          <div class="skill-name">Biotechnology</div>
+          <div class="skill-sub">Life Sciences</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" data-width="90"></div>
+          </div>
+          <div class="skill-pct">90%</div>
+        </div>
+        <div class="skill-card-sm fade-in">
+          <div class="skill-icon">📊</div>
+          <div class="skill-name">Data Analysis</div>
+          <div class="skill-sub">R, Python, SPSS, Excel</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" data-width="82"></div>
+          </div>
+          <div class="skill-pct">82%</div>
+        </div>
+        <div class="skill-card-sm fade-in">
+          <div class="skill-icon">💻</div>
+          <div class="skill-name">Web Development</div>
+          <div class="skill-sub">HTML, CSS, JS, React</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" data-width="78"></div>
+          </div>
+          <div class="skill-pct">78%</div>
+        </div>
+        <div class="skill-card-sm fade-in">
+          <div class="skill-icon">🔬</div>
+          <div class="skill-name">Lab Techniques</div>
+          <div class="skill-sub">PCR, FTIR, SEM, Spectroscopy</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" data-width="88"></div>
+          </div>
+          <div class="skill-pct">88%</div>
+        </div>
+        <div class="skill-card-sm fade-in">
+          <div class="skill-icon">🧠</div>
+          <div class="skill-name">Machine Learning</div>
+          <div class="skill-sub">Scikit-learn, TensorFlow</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" data-width="68"></div>
+          </div>
+          <div class="skill-pct">68%</div>
+        </div>
+        <div class="skill-card-sm fade-in">
+          <div class="skill-icon">🚀</div>
+          <div class="skill-name">Entrepreneurship</div>
+          <div class="skill-sub">Pitching, Startup, Innovation</div>
+          <div class="skill-bar-wrap">
+            <div class="skill-bar" data-width="88"></div>
+          </div>
+          <div class="skill-pct">88%</div>
+        </div>
+      </div>
+      <div class="skills-block fade-in">
+        <h3>Technical Skills</h3>
+        <div class="chip-group">
+          <span class="chip hl">Python</span><span class="chip hl">R-Studio</span><span class="chip hl">SQL</span><span
+            class="chip hl">Power BI</span><span class="chip hl">Tableau</span><span class="chip">Minitab</span><span
+            class="chip">Q-Gene | U-Gene</span><span class="chip">PowerMarker</span><span class="chip">SPSS</span><span
+            class="chip">PowerQuery</span><span class="chip">PyCharm</span><span class="chip">VS Code</span><span
+            class="chip">WordPress</span><span class="chip">Wix</span><span class="chip">Jira</span><span
+            class="chip">Confluence</span><span class="chip">Slack</span><span class="chip">Agile</span><span
+            class="chip">MS Office</span><span class="chip">G Suite</span>
+        </div>
+      </div>
+      <div class="skills-block fade-in">
+        <h3>Software Proficiency</h3>
+        <div class="chip-group">
+          <span class="chip hl">Photoshop</span><span class="chip hl">Video Editing</span><span class="chip">MS Office
+            Suite</span><span class="chip">Power BI</span><span class="chip">Tableau</span><span
+            class="chip">RStudio</span><span class="chip">Windows OS</span><span class="chip">Linux OS</span>
+        </div>
+      </div>
+      <div class="skills-block fade-in">
+        <h3>Analytical Skills</h3>
+        <div class="chip-group">
+          <span class="chip hl">Critical Thinking</span><span class="chip hl">Analytical Thinking</span><span
+            class="chip hl">Problem-Solving</span><span class="chip">Data Interpretation</span><span
+            class="chip">Statistical Analysis</span>
+        </div>
+      </div>
+      <div class="skills-block fade-in">
+        <h3>Communication Skills</h3>
+        <div class="chip-group">
+          <span class="chip hl">Effective Communication</span><span class="chip hl">Public Speaking</span><span
+            class="chip">Public Relations</span><span class="chip">Client Presentation</span><span class="chip">Fast
+            Learning</span><span class="chip">Adaptability</span>
+        </div>
+      </div>
+      <div class="skills-block fade-in">
+        <h3>Organizational Skills</h3>
+        <div class="chip-group">
+          <span class="chip hl">Time Management</span><span class="chip hl">Task Management</span><span
+            class="chip hl">Project Management</span><span class="chip">Team Leadership</span><span
+            class="chip">Strategic Planning</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- EXPERIENCE PAGE -->
+  <div id="page-experience" class="page">
+    <div class="page-header">
+      <div class="hero-bg-grid"></div>
+      <div class="page-header-inner">
+        <div class="section-label">Career Journey</div>
+        <h1 class="section-title">Experience & <span>Leadership</span></h1>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">From founding a startup to presenting at
+          international conferences — a journey driven by impact.</p>
+      </div>
+    </div>
+    <div class="page-section">
+      <div class="timeline">
+        <div class="timeline-item fade-in">
+          <div class="tl-date">Apr '25 — Present</div>
+          <div class="tl-title">Data Analyst</div>
+          <div class="tl-org">HSBC Global Service Center</div>
+          <div class="tl-desc">Leveraging advanced analytics to optimize global banking services, processing complex
+            datasets to drive data-informed decision-making.</div>
+          <div class="tl-tags"><span class="tl-tag">Data Analysis</span><span class="tl-tag">Banking</span><span
+              class="tl-tag">Global Services</span></div>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="tl-date">Oct '24 — Mar '25</div>
+          <div class="tl-title">Data Excellence Analyst</div>
+          <div class="tl-org">Velou Inc</div>
+          <div class="tl-desc">Focused on data quality, integrity, and performance optimization within a dynamic tech
+            environment.</div>
+          <div class="tl-tags"><span class="tl-tag">Data Excellence</span><span class="tl-tag">Tech</span><span
+              class="tl-tag">Optimization</span></div>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="tl-date">Jul '19 — Dec '19</div>
+          <div class="tl-title">Documentation and Data Processing Executive - Intern</div>
+          <div class="tl-org">Avon Pharma Chem PVT LTD</div>
+          <div class="tl-desc">Managed pharmaceutical documentation and data processing workflows during an intensive
+            internship.</div>
+          <div class="tl-tags"><span class="tl-tag">Pharma</span><span class="tl-tag">Data Processing</span><span
+              class="tl-tag">Internship</span></div>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="tl-date">Mar '23 — Mar '24</div>
+          <div class="tl-title">Manager of Web development</div>
+          <div class="tl-org">Lahiru Group of Company</div>
+          <div class="tl-desc">Led the web development team in designing and maintaining corporate web solutions and
+            digital infrastructure.</div>
+          <div class="tl-tags"><span class="tl-tag">Web Dev</span><span class="tl-tag">Leadership</span><span
+              class="tl-tag">Management</span></div>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="tl-date">2024 — Present</div>
+          <div class="tl-title">Founder & CEO</div>
+          <div class="tl-org">SCI-LABS (Sustainable Creative Innovation Labs)</div>
+          <div class="tl-desc">Founded a sustainability-focused innovation startup developing science-based solutions at
+            the intersection of biotechnology and circular economy.</div>
+          <div class="tl-tags"><span class="tl-tag">Entrepreneurship</span><span class="tl-tag">Innovation</span><span
+              class="tl-tag">Sustainability</span></div>
+        </div>
+        <div class="timeline-item fade-in">
+          <div class="tl-date">2022</div>
+          <div class="tl-title">Founder</div>
+          <div class="tl-org">TopCV</div>
+          <div class="tl-desc">Founded TopCV, a platform dedicated to professional branding and career development
+            solutions.</div>
+          <div class="tl-tags"><span class="tl-tag">Startup</span><span class="tl-tag">Branding</span><span
+              class="tl-tag">Career Tech</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- PROJECTS & RESEARCH PAGE -->
+  <div id="page-projects" class="page">
+    <div class="page-header">
+      <div class="hero-bg-grid"></div>
+      <div class="page-header-inner">
+        <div class="section-label">Innovation Portfolio</div>
+        <h1 class="section-title">Projects & <span>Research</span></h1>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">Explore my project work and academic
+          research contributions.</p>
+      </div>
+    </div>
+    <div class="page-section">
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('projects-tab','tab-btn')">🚀 Projects</button>
+        <button class="tab-btn" onclick="switchTab('research-tab','tab-btn')">🔬 Research</button>
+      </div>
+      <div id="projects-tab" class="tab-pane active">
+        <div class="projects-grid">
+          <div class="project-card fade-in">
+            <div class="project-img"><img src="../image/1695881037997.jpeg" alt="SCI-LABS">
+              <div class="project-img-overlay"></div>
+              <div class="project-category-badge">Startup</div>
+            </div>
+            <div class="project-body">
+              <div class="project-title">SCI-LABS — Sustainable Creative Innovation</div>
+              <div class="project-desc">Founded a sustainability-focused startup developing science-based innovations.
+                Key product: banana stem-based sustainable sausages, featured as innovators at The Scale-Up Shop
+                national program.</div>
+              <div class="project-tags"><span class="project-tag">Biotechnology</span><span
+                  class="project-tag">Startup</span><span class="project-tag">Food Science</span><span
+                  class="project-tag">Circular Economy</span></div>
+              <div class="project-links"><a href="#" class="project-link">Learn More →</a></div>
+            </div>
+          </div>
+          <div class="project-card fade-in">
+            <div class="project-img"><img src="../image/IMG-20240309-WA0012.jpg" alt="Genetic Logic Gates">
+              <div class="project-img-overlay"></div>
+              <div class="project-category-badge">Research</div>
+            </div>
+            <div class="project-body">
+              <div class="project-title">Genetic Logic Gates for Microplastic Degradation</div>
+              <div class="project-desc">Designed a novel synthetic biology approach using genetic logic gate circuits to
+                identify and effectively degrade three major types of microplastics. Published at ICSD 2024.</div>
+              <div class="project-tags"><span class="project-tag">Synthetic Biology</span><span
+                  class="project-tag">CRISPR</span><span class="project-tag">Microplastics</span><span
+                  class="project-tag">GenoCAD</span></div>
+              <div class="project-links"><a href="#" class="project-link"
+                  onclick="switchTab('research-tab','tab-btn');return false;">View Publication →</a></div>
+            </div>
+          </div>
+          <div class="project-card fade-in">
+            <div class="project-img"><img src="../image/IMG-20240309-WA0009.jpg" alt="Paper Recycling">
+              <div class="project-img-overlay"></div>
+              <div class="project-category-badge">Research</div>
+            </div>
+            <div class="project-body">
+              <div class="project-title">Paper Recycling & Circular Economy Study</div>
+              <div class="project-desc">Led a multi-author research study investigating Sri Lankan youth perceptions and
+                attitudes towards paper recycling. Published in ICGGS 2025 proceedings (ISSN 3084-9055).</div>
+              <div class="project-tags"><span class="project-tag">Circular Economy</span><span
+                  class="project-tag">Survey Research</span><span class="project-tag">SPSS</span><span
+                  class="project-tag">Regression</span></div>
+              <div class="project-links"><a href="#" class="project-link"
+                  onclick="switchTab('research-tab','tab-btn');return false;">View Publication →</a></div>
+            </div>
+          </div>
+          <div class="project-card fade-in">
+            <div class="project-img"><img src="../image/IMG-20240309-WA0005.jpg" alt="Eco Wave">
+              <div class="project-img-overlay"></div>
+              <div class="project-category-badge">Innovation</div>
+            </div>
+            <div class="project-body">
+              <div class="project-title">Eco Wave — Technological Innovation Award</div>
+              <div class="project-desc">Led the Eco Wave project that won the "Technological Innovation of the Year"
+                award at CP Awards 2025. A sustainability-driven innovation recognized nationally in Sri Lanka.</div>
+              <div class="project-tags"><span class="project-tag">GreenTech</span><span
+                  class="project-tag">Award-Winning</span><span class="project-tag">Sustainability</span></div>
+              <div class="project-links"><a href="#" class="project-link">View Award →</a></div>
+            </div>
+          </div>
+          <div class="project-card fade-in">
+            <div class="project-img"><img src="../image/IMG-20240309-WA0008.jpg" alt="Hackathon">
+              <div class="project-img-overlay"></div>
+              <div class="project-category-badge">Tech</div>
+            </div>
+            <div class="project-body">
+              <div class="project-title">Code Blast Hackathon Solution</div>
+              <div class="project-desc">Developed a winning software solution at the Code Blast National Hackathon 2023
+                (powered by SLT Mobitel), securing 2nd Runner-Up (Rs. 100,000 prize).</div>
+              <div class="project-tags"><span class="project-tag">Web Dev</span><span
+                  class="project-tag">Hackathon</span><span class="project-tag">Team Project</span></div>
+              <div class="project-links"><a href="#" class="project-link">View Award →</a></div>
+            </div>
+          </div>
+          <div class="project-card fade-in">
+            <div class="project-img"><img src="../image/sustainable climate hanllenge.jpeg" alt="EU Climate Challenge">
+              <div class="project-img-overlay"></div>
+              <div class="project-category-badge">Climate</div>
+            </div>
+            <div class="project-body">
+              <div class="project-title">EU Sustainable Climate Challenge — 1st Runner Up</div>
+              <div class="project-desc">Won 1st Runner-Up at the Let's Go Green Sustainable Climate Challenge, sponsored
+                by the European Union and Dilmah.</div>
+              <div class="project-tags"><span class="project-tag">EU Funded</span><span class="project-tag">Climate
+                  Action</span><span class="project-tag">Sustainability</span></div>
+              <div class="project-links"><a href="#" class="project-link">View Award →</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="research-tab" class="tab-pane">
+        <div class="research-grid">
+          <div class="research-card fade-in">
+            <div class="research-icon">🧬</div>
+            <div class="research-title">Designing Novel Genetic Logic Gate Circuit to Identify and Effectively Degrade
+              Microplastic Types PET, PE, and Polystyrene</div>
+            <div class="research-venue">ICSD 2024 — The Colombo Conference | ISSN: 3030-7899</div>
+            <div class="research-abstract">A synthetic biology approach using genetic logic gate circuits designed in
+              SynBioSS and GenoCAD to detect and degrade the three most prevalent microplastic types in agricultural
+              soil environments.</div>
+            <span class="research-badge badge-published">Published 2024</span>
+          </div>
+          <div class="research-card fade-in">
+            <div class="research-icon">♻️</div>
+            <div class="research-title">Perceptions and Attitudes towards Paper Recycling in Sri Lanka: A Circular
+              Economy Perspective</div>
+            <div class="research-venue">ICGGS 2025 — University of Colombo | ISSN: 3084-9055</div>
+            <div class="research-abstract">Multi-author study investigating Sri Lankan youth knowledge, attitudes, and
+              practices about paper recycling, using regression analysis (Adjusted R²=0.704) to identify key adoption
+              drivers.</div>
+            <span class="research-badge badge-published">Published 2025</span>
+          </div>
+          <div class="research-card fade-in">
+            <div class="research-icon">💊</div>
+            <div class="research-title">Revolutionizing Carbamazepine Hypersensitivity Screening: A Genetic Logic Gate
+              Approach</div>
+            <div class="research-venue">ICSD 2024 — The Colombo Conference | Healthcare Innovation</div>
+            <div class="research-abstract">Research on precision genetic detection approach for HLA-B1502 and HLA-A3101
+              alleles to predict carbamazepine hypersensitivity, addressing healthcare challenges in economically
+              constrained regions.</div>
+            <span class="research-badge badge-published">Published 2024</span>
+          </div>
+          <div class="research-card fade-in">
+            <div class="research-icon">🌿</div>
+            <div class="research-title">Banana Stem-Based Sustainable Sausages — Food Innovation Research</div>
+            <div class="research-venue">SCI-LABS Innovation | The Scale-Up Shop, National Program</div>
+            <div class="research-abstract">Development and commercialization research for nutrient-rich banana
+              stem-based sustainable sausages as a circular economy food innovation. Featured in The Scale-Up Shop
+              national program (Gampaha region).</div>
+            <span class="research-badge badge-startup">Startup Innovation</span>
+          </div>
+          <div class="research-card fade-in">
+            <div class="research-icon">🎤</div>
+            <div class="research-title">International Conference on Biomimicry for Sustainability — Presenter</div>
+            <div class="research-venue">ICBS 2024 — gapHQ, Colombo | August 23, 2024</div>
+            <div class="research-abstract">Delivered a research presentation exploring nature-inspired solutions and
+              their applications in sustainable development and bio-innovation at this international forum.</div>
+            <span class="research-badge badge-presented">Presented 2024</span>
+          </div>
+          <div class="research-card fade-in">
+            <div class="research-icon">🏭</div>
+            <div class="research-title">University-Industry Collaboration Research</div>
+            <div class="research-venue">FOUNTAIN Project — EU Erasmus+ Funded | Horizon Campus, Jan 2024</div>
+            <div class="research-abstract">Contributed to EU-funded FOUNTAIN project research on fostering sustainable
+              university-industry techno-entrepreneurial collaborations in Asian universities. Won 3rd place award.
+            </div>
+            <span class="research-badge badge-presented">Presented 2024</span>
+          </div>
+          <div class="research-card fade-in">
+            <div class="research-icon">🧪</div>
+            <div class="research-title">Novel genetic circuit for identification and bioremediation of toluene, benzene
+              & nitric oxide</div>
+            <div class="research-venue">7th Young Scientists' Conference on Multidisciplinary Research (YSCMR 2025)
+            </div>
+            <div class="research-abstract">Designing and modeling advanced genetic circuits for the detection and
+              microbial bioremediation of volatile organic pollutants in industrial environments.</div>
+            <span class="research-badge badge-published">Published 2025</span>
+          </div>
+          <div class="research-card fade-in">
+            <div class="research-icon">📄</div>
+            <div class="research-title">The Perception of Paper Recycling Among Sri Lankans and the Adoption of Paper
+              Recycling Techniques</div>
+            <div class="research-venue">The 15th International Conference on Sustainable Built Environment 2024 (ICSBE)
+            </div>
+            <div class="research-abstract">Comprehensive research analyzing the behavioral drivers and systemic barriers
+              to paper recycling adoption within the Sri Lankan urban and suburban context.</div>
+            <span class="research-badge badge-published">Published 2024</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- BLOG PAGE -->
+  <div id="page-blog" class="page">
+    <div class="page-header">
+      <div class="hero-bg-grid"></div>
+      <div class="page-header-inner">
+        <div class="section-label">Thoughts & Insights</div>
+        <h1 class="section-title">My <span>Blog</span></h1>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">Articles on biotechnology, sustainability,
+          entrepreneurship, and innovation.</p>
+      </div>
+    </div>
+    <div class="page-section">
+      <div class="blog-grid">
+        <div class="blog-card fade-in">
+          <div class="blog-img"><img src="../image/IMG-20240309-WA0012.jpg" alt="Synthetic Biology">
+            <div class="blog-img-overlay"></div>
+            <div class="blog-category">Research</div>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>📅 Nov 2024</span><span>⏱ 6 min read</span></div>
+            <div class="blog-title">Synthetic Biology as a Solution to Microplastic Pollution</div>
+            <div class="blog-excerpt">Microplastics have become one of the most pervasive pollutants in our environment.
+              In this article, I explore how genetic logic gate circuits — designed using SynBioSS and GenoCAD — can be
+              programmed to detect and degrade PET, PE, and Polystyrene at the molecular level.</div>
+            <a href="https://www.linkedin.com/in/akeel-shahan/" target="_blank" class="blog-link">Read on LinkedIn →</a>
+          </div>
+        </div>
+        <div class="blog-card fade-in">
+          <div class="blog-img"><img src="../image/1695881037997.jpeg" alt="SCI-LABS Startup">
+            <div class="blog-img-overlay"></div>
+            <div class="blog-category">Entrepreneurship</div>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>📅 Mar 2024</span><span>⏱ 8 min read</span></div>
+            <div class="blog-title">From Lab Bench to Startup: Building SCI-LABS</div>
+            <div class="blog-excerpt">Starting a sustainability-focused startup as an undergraduate is not easy — but it
+              is deeply rewarding. In this post, I share the journey of founding SCI-LABS, our banana stem sausage
+              innovation, and what I learned about bridging science and entrepreneurship in Sri Lanka.</div>
+            <a href="https://www.linkedin.com/in/akeel-shahan/" target="_blank" class="blog-link">Read on LinkedIn →</a>
+          </div>
+        </div>
+        <div class="blog-card fade-in">
+          <div class="blog-img"><img src="../image/IMG-20240309-WA0009.jpg" alt="Circular Economy">
+            <div class="blog-img-overlay"></div>
+            <div class="blog-category">Sustainability</div>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>📅 Feb 2025</span><span>⏱ 5 min read</span></div>
+            <div class="blog-title">Why Sri Lankan Youth Don't Recycle Paper — And What Can Change It</div>
+            <div class="blog-excerpt">Our ICGGS 2025 research (Adjusted R²=0.704) uncovered something surprising: it's
+              not lack of awareness that stops youth from recycling — it's subjective norms and perceived knowledge. I
+              unpack the data and what policymakers can do differently to drive circular economy adoption.</div>
+            <a href="https://www.linkedin.com/in/akeel-shahan/" target="_blank" class="blog-link">Read on LinkedIn →</a>
+          </div>
+        </div>
+        <div class="blog-card fade-in">
+          <div class="blog-img"><img src="../image/IMG-20250606-WA0042.jpg" alt="Business Analytics">
+            <div class="blog-img-overlay"></div>
+            <div class="blog-category">Analytics</div>
+          </div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>📅 Apr 2025</span><span>⏱ 7 min read</span></div>
+            <div class="blog-title">Why I Chose Business Analytics After Biotechnology</div>
+            <div class="blog-excerpt">Many people were surprised when I enrolled in an MSc in Business Analytics after
+              graduating in Biotechnology. In this article, I explain why data literacy is the most powerful tool a
+              scientist-entrepreneur can have — and how the two fields are more connected than most think.</div>
+            <a href="https://www.linkedin.com/in/akeel-shahan/" target="_blank" class="blog-link">Read on LinkedIn →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- CONTACT PAGE -->
+  <div id="page-contact" class="page">
+    <div class="page-header">
+      <div class="hero-bg-grid"></div>
+      <div class="page-header-inner">
+        <div class="section-label">Let's Connect</div>
+        <h1 class="section-title">Get In <span>Touch</span></h1>
+        <div class="section-divider"></div>
+        <p style="color:var(--text-secondary);font-size:1rem;line-height:1.8">Open to research collaborations, corporate
+          innovation roles, startup opportunities &amp; speaking engagements.</p>
+      </div>
+    </div>
+    <div class="page-section">
+      <div class="contact-grid">
+        <div class="contact-info fade-in">
+          <a href="mailto:akeelshahan@gmail.com" class="contact-method">
+            <div class="contact-method-icon">📧</div>
+            <div>
+              <div class="contact-method-label">Email</div>
+              <div class="contact-method-value">akeelshahan@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://wa.me/94729655846" class="contact-method" target="_blank">
+            <div class="contact-method-icon">💬</div>
+            <div>
+              <div class="contact-method-label">WhatsApp</div>
+              <div class="contact-method-value">+94 729 655 846</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/akeel-shahan" class="contact-method" target="_blank">
+            <div class="contact-method-icon">💼</div>
+            <div>
+              <div class="contact-method-label">LinkedIn</div>
+              <div class="contact-method-value">linkedin.com/in/akeel-shahan</div>
+            </div>
+          </a>
+          <a href="https://github.com/akeel-shahan" class="contact-method" target="_blank">
+            <div class="contact-method-icon">🐙</div>
+            <div>
+              <div class="contact-method-label">GitHub</div>
+              <div class="contact-method-value">github.com/akeel-shahan</div>
+            </div>
+          </a>
+          <a href="https://calendly.com" class="contact-method" target="_blank">
+            <div class="contact-method-icon">📅</div>
+            <div>
+              <div class="contact-method-label">Book a Meeting</div>
+              <div class="contact-method-value">Schedule on Calendly</div>
+            </div>
+          </a>
+          <div>
+            <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.75rem">Follow on</p>
+            <div class="social-links">
+              <a href="https://linkedin.com/in/akeel-shahan" class="social-link" target="_blank" title="LinkedIn">💼</a>
+              <a href="https://github.com/akeel-shahan" class="social-link" target="_blank" title="GitHub">🐙</a>
+              <a href="#" class="social-link" title="ResearchGate">🔬</a>
+              <a href="https://wa.me/94729655846" class="social-link" target="_blank" title="WhatsApp">💬</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form fade-in">
+          <div class="form-group"><label class="form-label">Your Name</label><input type="text" class="form-input"
+              id="contactName" placeholder="John Doe"></div>
+          <div class="form-group"><label class="form-label">Email Address</label><input type="email" class="form-input"
+              id="contactEmail" placeholder="john@company.com"></div>
+          <div class="form-group"><label class="form-label">Subject</label><input type="text" class="form-input"
+              id="contactSubject" placeholder="Collaboration / Hiring / Research"></div>
+          <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea"
+              id="contactMsg" placeholder="Tell me about your project or opportunity..."></textarea></div>
+          <button class="form-submit" onclick="handleSubmit()">Send Message →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- FOOTER -->
+  <footer>
+    <p style="margin-bottom:0.5rem"><span
+        style="background:linear-gradient(135deg,#00d4aa,#0ea5e9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700;font-family:'Playfair Display',serif">M.A.M.
+        Akeel Shahan</span></p>
+    <p>Innovator · Researcher · Developer · Entrepreneur</p>
+    <p style="margin-top:0.5rem;font-size:0.75rem;opacity:0.5">© 2025 All rights reserved. Built with passion for
+      impact.</p>
+  </footer>
+
+  <div class="edit-mode-overlay">
+    <button class="admin-btn" id="editToggle" onclick="toggleEditMode()">✏️ Edit Mode</button>
+    <button class="admin-btn" id="saveBtn" style="display:none" onclick="downloadUpdatedHTML()">💾 Download Updated
+      File</button>
+  </div>
+  <script>
+    // === ROUTER ===
+    function navigate(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.querySelectorAll('.nav-links a').forEach(a => {
+        a.classList.toggle('nav-active', a.dataset.page === page);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      initFadeIns();
+    }
+
+    // === SCROLL TO SECTION (for Home Page) ===
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // === TABS ===
+    function switchTab(tabId, btnClass) {
+      const container = document.getElementById(tabId).parentElement;
+      container.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      container.querySelectorAll('.' + btnClass).forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      event.target.classList.add('active');
+    }
+
+    // === THEME TOGGLE ===
+    const toggle = document.getElementById('themeToggle');
+    let isDark = true;
+    toggle.addEventListener('click', () => {
+      isDark = !isDark;
+      document.documentElement.setAttribute('data-theme', isDark ? '' : 'light');
+      toggle.textContent = isDark ? '☀ Light' : '🌙 Dark';
+    });
+
+    // === TYPING ===
+    const roles = ['Data Analyst', 'Web Developer', 'Biotechnologist', 'Sustainability Innovator', 'Research Scientist', 'Startup Founder'];
+    let rIdx = 0, cIdx = 0, del = false;
+    const typEl = document.getElementById('typingText');
+    function type() {
+      const cur = roles[rIdx];
+      if (!del) { typEl.textContent = cur.substring(0, cIdx + 1); cIdx++; if (cIdx === cur.length) { del = true; setTimeout(type, 1800); return; } }
+      else { typEl.textContent = cur.substring(0, cIdx - 1); cIdx--; if (cIdx === 0) { del = false; rIdx = (rIdx + 1) % roles.length; } }
+      setTimeout(type, del ? 50 : 80);
+    }
+    type();
+
+    // === SCROLL PROGRESS ===
+    window.addEventListener('scroll', () => {
+      const el = document.getElementById('scrollProgress');
+      const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+      el.style.width = pct + '%';
+    });
+
+    // === FADE IN OBSERVER ===
+    function initFadeIns() {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            e.target.querySelectorAll('.skill-bar[data-width]').forEach(b => { b.style.width = b.dataset.width + '%'; });
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in:not(.visible)').forEach(el => obs.observe(el));
+    }
+    initFadeIns();
+
+    // === FORM ===
+    function handleSubmit() { alert('Thank you! Your message has been noted. Akeel will get back to you shortly. 🙏'); }
+
+    // === LIVE EDIT MODE (CMS) ===
+    let editMode = false;
+    function toggleEditMode() {
+      editMode = !editMode;
+      const btn = document.getElementById('editToggle');
+      const saveBtn = document.getElementById('saveBtn');
+
+      btn.classList.toggle('active', editMode);
+      btn.innerHTML = editMode ? '🚫 Stop Editing' : '✏️ Edit Mode';
+      saveBtn.style.display = editMode ? 'block' : 'none';
+
+      // Make all text editable
+      const textElements = document.querySelectorAll('p, h1, h2, h3, .tl-title, .tl-org, .tl-desc, .project-title, .project-desc, .blog-title, .blog-excerpt, .skill-name, .skill-sub, .section-label');
+      textElements.forEach(el => {
+        el.contentEditable = editMode;
+      });
+
+      // Handle images
+      const images = document.querySelectorAll('img');
+      images.forEach(img => {
+        if (editMode) {
+          if (!img.parentElement.querySelector('.img-edit-hint')) {
+            const hint = document.createElement('div');
+            hint.className = 'img-edit-hint';
+            hint.innerText = 'Click to change image path';
+            img.parentElement.style.position = 'relative';
+            img.parentElement.appendChild(hint);
+          }
+          img.style.cursor = 'pointer';
+          img.onclick = function () {
+            const newSrc = prompt('Enter new image path (e.g., ../image/new-photo.jpg):', this.getAttribute('src'));
+            if (newSrc) this.src = newSrc;
+          };
+        } else {
+          img.style.cursor = 'default';
+          img.onclick = null;
+          const hint = img.parentElement.querySelector('.img-edit-hint');
+          if (hint) hint.remove();
+        }
+      });
+
+      if (editMode) {
+        alert('Edit Mode Active! Click on any text to edit or any image to change its path. Click "Download Updated File" when finished.');
+      }
+    }
+
+    function downloadUpdatedHTML() {
+      // Turn off edit mode styling before saving
+      toggleEditMode();
+
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'akeel-shahan-portfolio.html';
+      a.click();
+
+      alert('Your updated file has been downloaded. Please move it to: D:\\My projects\\Akeel shahan\\My-portfoliosite-1\\ and replace the existing file to save your changes permanently.');
+    }
+
+    // === NAV prevent default ===
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', e => e.preventDefault());
+    });
+  </script>
+</body>
+
+</html>
